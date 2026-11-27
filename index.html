@@ -397,26 +397,142 @@ footer {
 </header>
 
 <main>
-  <section id="authSection" class="card" style="margin-bottom:20px;">
-  <h2>Bienvenido a Cotizapro</h2>
-  <p>Inicia sesión o crea una cuenta para tu negocio.</p>
+ 
+<section id="authSection" style="
+  max-width:520px;
+  margin:35px auto;
+  padding:0;
+  overflow:hidden;
+  border-radius:24px;
+  background:#ffffff;
+  border:1px solid #e5eaf2;
+  box-shadow:0 20px 55px rgba(15,35,75,.13);
+">
 
-  <label>Nombre del negocio (solo al registrarte)</label>
-  <input id="businessName" type="text" placeholder="Mi empresa">
+  <div style="
+    padding:38px 28px;
+    text-align:center;
+    color:white;
+    background:linear-gradient(135deg,#10264d,#2454d6);
+  ">
+    <div style="
+      display:inline-block;
+      padding:10px 17px;
+      margin-bottom:18px;
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:30px;
+      background:rgba(255,255,255,.12);
+      font-size:12px;
+      font-weight:bold;
+      letter-spacing:2px;
+    ">COTIZAPRO</div>
 
-  <label>Correo electrónico</label>
-  <input id="authEmail" type="email" placeholder="correo@ejemplo.com">
+    <h2 style="
+      font-size:30px;
+      line-height:1.2;
+      margin:0 0 12px;
+      color:white;
+      font-weight:800;
+    ">Tu negocio merece crecer.</h2>
 
-  <label>Contraseña</label>
-  <input id="authPassword" type="password" placeholder="Mínimo 6 caracteres">
+    <p style="
+      margin:0;
+      color:#dbeafe;
+      font-size:15px;
+      line-height:1.6;
+    ">
+      Crea cotizaciones profesionales y administra tu negocio desde un solo lugar.
+    </p>
+  </div>
 
-  <button type="button" onclick="registerUser()">Crear cuenta</button>
-  <button type="button" onclick="resendConfirmation()">Reenviar correo de confirmación</button>
-  <button type="button" onclick="loginUser()">Iniciar sesión</button>
-  <button type="button" onclick="updatePassword()">Guardar nueva contraseña</button>
-  <button type="button" onclick="logoutUser()">Cerrar sesión</button>
+  <div style="padding:30px 28px;">
 
-  <p id="authMessage"></p>
+    <h3 style="
+      color:#172b4d;
+      font-size:21px;
+      margin:0 0 8px;
+    ">Bienvenido a Cotizapro</h3>
+
+    <p style="
+      color:#718096;
+      font-size:14px;
+      margin:0 0 25px;
+    ">
+      Ingresa a tu cuenta o registra tu negocio.
+    </p>
+
+    <label for="businessName" style="display:block;font-weight:700;color:#334155;margin-bottom:8px;">
+      Nombre del negocio
+    </label>
+
+    <input id="businessName" type="text" placeholder="Mi empresa"
+      style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #dce3ed;border-radius:12px;margin-bottom:18px;font-size:15px;">
+
+    <label for="authEmail" style="display:block;font-weight:700;color:#334155;margin-bottom:8px;">
+      Correo electrónico
+    </label>
+
+    <input id="authEmail" type="email" placeholder="correo@ejemplo.com"
+      style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #dce3ed;border-radius:12px;margin-bottom:18px;font-size:15px;">
+
+    <label for="authPassword" style="display:block;font-weight:700;color:#334155;margin-bottom:8px;">
+      Contraseña
+    </label>
+
+    <input id="authPassword" type="password" placeholder="Mínimo 6 caracteres"
+      style="width:100%;box-sizing:border-box;padding:14px;border:1px solid #dce3ed;border-radius:12px;margin-bottom:20px;font-size:15px;">
+
+    <button type="button" onclick="loginUser()" style="
+      width:100%;padding:15px;border:0;border-radius:12px;
+      background:linear-gradient(135deg,#2454d6,#173ca8);
+      color:white;font-size:16px;font-weight:800;
+      cursor:pointer;margin-bottom:12px;
+    ">Iniciar sesión</button>
+
+    <button type="button" onclick="registerUser()" style="
+      width:100%;padding:15px;border:1px solid #2454d6;
+      border-radius:12px;background:white;color:#2454d6;
+      font-size:15px;font-weight:800;cursor:pointer;margin-bottom:20px;
+    ">＋ Crear cuenta para mi negocio</button>
+
+    <div style="border-top:1px solid #edf0f5;padding-top:18px;">
+
+      <button type="button" onclick="resendConfirmation()" style="
+        width:100%;padding:11px;border:0;background:transparent;
+        color:#475569;font-size:13px;cursor:pointer;
+      ">Reenviar correo de confirmación</button>
+
+      <button type="button" onclick="updatePassword()" style="
+        width:100%;padding:11px;border:0;background:transparent;
+        color:#475569;font-size:13px;cursor:pointer;
+      ">Guardar nueva contraseña</button>
+
+      <button type="button" onclick="logoutUser()" style="
+        width:100%;padding:11px;border:0;background:transparent;
+        color:#b45353;font-size:13px;cursor:pointer;
+      ">Cerrar sesión</button>
+
+    </div>
+
+    <p id="authMessage" style="
+      color:#2454d6;
+      font-size:14px;
+      text-align:center;
+      margin-top:15px;
+    "></p>
+
+  </div>
+
+  <div style="
+    padding:15px;
+    text-align:center;
+    background:#f8fafc;
+    color:#94a3b8;
+    font-size:11px;
+  ">
+    COTIZAPRO · GESTIÓN PROFESIONAL DE COTIZACIONES
+  </div>
+
 </section>
   <div class="welcome">
     <h2>Crear nueva cotización</h2>
