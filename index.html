@@ -1869,5 +1869,30 @@ async function resendConfirmation() {
   message.textContent = 'Solicitud enviada. Revisa tu correo y la carpeta de spam.';
 }
 </script>
+
+// RECUPERAR CONTRASEÑA
+async function recoverPassword() {
+  const email = document.getElementById('authEmail').value.trim();
+  const message = document.getElementById('authMessage');
+
+  if (!email) {
+    message.textContent = 'Escribe primero tu correo electrónico.';
+    return;
+  }
+
+  message.textContent = 'Enviando enlace de recuperación...';
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://omhar987.github.io/Cotizapro/'
+  });
+
+  if (error) {
+    message.textContent = 'Error: ' + error.message;
+    return;
+  }
+
+  message.textContent = 'Enlace enviado. Revisa tu correo y la carpeta de spam.';
+}
+
 </body>
 </html>
