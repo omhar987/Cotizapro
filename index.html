@@ -1182,6 +1182,12 @@ const money = n => new Intl.NumberFormat('es-CO', {
   maximumFractionDigits: 0
 }).format(n);
 
+// Convierte precios escritos con puntos o comas de miles a pesos enteros.
+function parseCOP(value) {
+  const digits = String(value ?? '').replace(/[^0-9]/g, '');
+  return Number(digits) || 0;
+}
+
 function newNumber() {
   return 'COT-' + Date.now().toString().slice(-8);
 }
@@ -1209,8 +1215,9 @@ function addItem(description = '', quantity = 1, price = 0) {
   const priceCell = document.createElement('td');
   const priceInput = document.createElement('input');
   priceInput.className = 'price';
-  priceInput.type = 'number';
-  priceInput.min = '0';
+  priceInput.type = 'text';
+  priceInput.inputMode = 'numeric';
+  priceInput.placeholder = 'Ej. 150.000';
   priceInput.value = price;
   priceCell.appendChild(priceInput);
 
@@ -1246,7 +1253,7 @@ function calculate() {
 
   document.querySelectorAll('#items tr').forEach(row => {
     const q = Math.max(0, Number(row.querySelector('.quantity').value) || 0);
-    const p = Math.max(0, Number(row.querySelector('.price').value) || 0);
+    const p = parseCOP(row.querySelector('.price').value);
     const subtotal = q * p;
 
     row.querySelector('.subtotal').textContent = money(subtotal);
@@ -1293,7 +1300,7 @@ function getQuote() {
     items: [...document.querySelectorAll('#items tr')].map(row => ({
       description: row.querySelector('.description').value,
       quantity: Number(row.querySelector('.quantity').value),
-      price: Number(row.querySelector('.price').value)
+      price: parseCOP(row.querySelector('.price').value)
     })),
     total: calculate()
   };
